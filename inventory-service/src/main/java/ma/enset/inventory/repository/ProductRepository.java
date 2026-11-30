@@ -1,6 +1,6 @@
 package ma.enset.inventory.repository;
 
-import ma.tp.inventory.entity.Product;
+import ma.enset.inventory.entity.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ProductRepository

@@ -33,9 +33,10 @@ public class ProductService {
         Product existing = getProductById(id);
 
         existing.setName(product.getName());
-        existing.setDescription(product.getDescription());
         existing.setPrice(product.getPrice());
-        existing.setQuantity(product.getQuantity());
+        existing.setStockQuantity(product.getStockQuantity());
+        existing.setStatus(product.getStatus());
+        existing.setCategory(product.getCategory());
 
         return repository.save(existing);
     }

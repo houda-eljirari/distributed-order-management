@@ -22,13 +22,16 @@ public class Customer {
 
     private String phone;
 
+    private String address;
+
     public Customer() {
     }
 
-    public Customer(String name, String email, String phone) {
+    public Customer(String name, String email, String phone, String address) {
         this.name = name;
         this.email = email;
         this.phone = phone;
+        this.address = address;
     }
 
     public Long getId() {
@@ -57,5 +60,13 @@ public class Customer {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
     }
 }

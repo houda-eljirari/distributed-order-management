@@ -1,7 +1,7 @@
 package ma.enset.customerservice.service;
 
-import ma.tp.customer.entity.Customer;
-import ma.tp.customer.repository.CustomerRepository;
+import ma.enset.customerservice.entity.Customer;
+import ma.enset.customerservice.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -35,6 +35,7 @@ public class CustomerService {
         existing.setName(customer.getName());
         existing.setEmail(customer.getEmail());
         existing.setPhone(customer.getPhone());
+        existing.setAddress(customer.getAddress());
 
         return repository.save(existing);
     }

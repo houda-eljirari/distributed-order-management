@@ -15,23 +15,29 @@ public class Product {
     @NotBlank
     private String name;
 
-    private String description;
-
     @PositiveOrZero
     private double price;
 
     @PositiveOrZero
-    private int quantity;
+    private int stockQuantity;
+
+    @Enumerated(EnumType.STRING)
+    private ProductStatus status;
+
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Category category;
 
     public Product() {
     }
 
-    public Product(String name, String description,
-                   double price, int quantity) {
+    public Product(String name, double price, int stockQuantity,
+                   ProductStatus status, Category category) {
         this.name = name;
-        this.description = description;
         this.price = price;
-        this.quantity = quantity;
+        this.stockQuantity = stockQuantity;
+        this.status = status;
+        this.category = category;
     }
 
     public Long getId() {
@@ -46,14 +52,6 @@ public class Product {
         this.name = name;
     }
 
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
     public double getPrice() {
         return price;
     }
@@ -62,11 +60,27 @@ public class Product {
         this.price = price;
     }
 
-    public int getQuantity() {
-        return quantity;
+    public int getStockQuantity() {
+        return stockQuantity;
     }
 
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
+    public void setStockQuantity(int stockQuantity) {
+        this.stockQuantity = stockQuantity;
+    }
+
+    public ProductStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(ProductStatus status) {
+        this.status = status;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 }
